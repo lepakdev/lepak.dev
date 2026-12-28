@@ -35,7 +35,7 @@ export function ComicPitchForm() {
   }
 
   return (
-    <div className="mt-4 border border-[#22262C] bg-[#111316] p-5 sm:p-6">
+    <div className="px-5 pb-5 sm:px-8 sm:pb-8">
       <h3 className="text-[18px] font-medium text-[#ECEEF0]">
         Pitch a strip for The dev called Dev
       </h3>

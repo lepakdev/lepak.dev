@@ -1,6 +1,10 @@
 import Link from "next/link";
+import { getAllNotes } from "@/lib/notes";
+import { hasPublishedNotes } from "@/lib/sections";
 
 export function Header() {
+  const showNotes = hasPublishedNotes(getAllNotes().length);
+
   return (
     <header className="h-[60px] border-b border-[#22262C]">
       <div className="mx-auto flex h-full max-w-[1120px] flex-nowrap items-center justify-between gap-3 px-4 sm:px-6">
@@ -14,9 +18,11 @@ export function Header() {
           <Link href="/#spotlights" className="whitespace-nowrap hover:text-[#ECEEF0]">
             Spotlights
           </Link>
-          <Link href="/#notes" className="whitespace-nowrap hover:text-[#ECEEF0]">
-            Notes
-          </Link>
+          {showNotes ? (
+            <Link href="/#notes" className="whitespace-nowrap hover:text-[#ECEEF0]">
+              Notes
+            </Link>
+          ) : null}
           <Link href="/#lepak" className="whitespace-nowrap hover:text-[#ECEEF0]">
             Lepak
           </Link>

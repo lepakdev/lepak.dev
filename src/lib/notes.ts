@@ -46,6 +46,10 @@ function readNoteFile(filename: string): Note | null {
   };
 }
 
+export function getAllNotes(): Note[] {
+  return getNotes();
+}
+
 export function getNotes(): Note[] {
   if (!fs.existsSync(NOTES_DIR)) return [];
   return fs

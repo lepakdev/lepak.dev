@@ -3,9 +3,12 @@ import { DevMascotSlot, hasDevMascot } from "@/components/DevMascotSlot";
 import { NominationForm } from "@/components/NominationForm";
 import { NotesLedger } from "@/components/NotesLedger";
 import { SubscribeForm } from "@/components/SubscribeForm";
+import { getAllNotes } from "@/lib/notes";
+import { lepakSectionLabel } from "@/lib/sections";
 
 export default function Home() {
   const showMascot = hasDevMascot();
+  const noteCount = getAllNotes().length;
 
   return (
     <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 sm:px-6">
@@ -13,13 +16,15 @@ export default function Home() {
         <p className="font-mono text-[12px] tracking-[0.16em] text-[#7D8590]">
           KUALA LUMPUR · MALAYSIA
         </p>
-        <h1 className="mt-4 font-mono text-[40px] font-medium tracking-tight text-[#ECEEF0] sm:text-[56px]">
-          lepak.dev
+        <h1 className="mt-4 font-sans text-[clamp(2.25rem,5vw,3.75rem)] font-medium tracking-[-0.03em]">
+          <span className="text-[#ECEEF0]">lepak</span>
+          <span className="text-[#E09F3E]">.</span>
+          <span className="text-[#ECEEF0]">dev</span>
         </h1>
-        <p className="mt-6 max-w-[640px] text-[17px] leading-7 text-[#B4BBC4]">
+        <p className="mt-6 max-w-[640px] text-[18px] leading-7 text-[#B4BBC4]">
           A quiet Malaysian developer collective for engineers who ship real systems.
         </p>
-        <p className="mt-2 max-w-[640px] text-[17px] leading-7 text-[#B4BBC4]">
+        <p className="mt-2 max-w-[640px] text-[18px] leading-7 text-[#B4BBC4]">
           No pitch decks, no bootcamp noise. Just production code, honest technical writing, and good company in KL.
         </p>
         <SubscribeForm />
@@ -53,29 +58,36 @@ export default function Home() {
       <NotesLedger />
 
       <section id="lepak" className="border-t border-[#22262C] py-16">
-        <div
-          className={`grid grid-cols-1 border border-[#22262C] bg-[#111316] ${
-            showMascot ? "md:grid-cols-[1fr_280px]" : ""
-          }`}
-        >
-          <div className="p-5 sm:p-8">
-            <p className="font-mono text-[12px] tracking-[0.14em] text-[#7D8590]">
-              03 / LEPAK
-            </p>
-            <h2 className="mt-3 text-[28px] font-medium tracking-tight text-[#ECEEF0]">
-              Lepak & Ship, plus dev comics
-            </h2>
-            <p className="mt-4 max-w-[640px] text-[15px] leading-7 text-[#B4BBC4]">
-              Small, unscripted KL nights to grab teh tarik, open a laptop, and ship side by side, alongside dry Malaysian dev comics drawn from real engineering life. Join the mailing list above for the first invite.
-            </p>
-          </div>
-          {showMascot ? (
-            <div className="flex items-center justify-center border-t border-[#22262C] p-5 md:border-l md:border-t-0">
-              <DevMascotSlot />
+        <div className="border border-[#22262C] bg-[#111316]">
+          <div
+            className={`grid grid-cols-1 ${
+              showMascot ? "md:grid-cols-[1fr_280px]" : ""
+            }`}
+          >
+            <div className="p-5 sm:p-8">
+              <p className="font-mono text-[12px] tracking-[0.14em] text-[#7D8590]">
+                {lepakSectionLabel(noteCount)}
+              </p>
+              <h2 className="mt-3 text-[28px] font-medium tracking-tight text-[#ECEEF0]">
+                Lepak & Ship, plus dev comics
+              </h2>
+              <p className="mt-4 max-w-[640px] text-[15px] leading-7 text-[#B4BBC4]">
+                Small, unscripted KL nights to grab teh tarik, open a laptop, and ship side by side, alongside dry Malaysian dev comics drawn from real engineering life. Join the mailing list above for the first invite.
+              </p>
             </div>
-          ) : null}
+            {showMascot ? (
+              <div className="flex items-center justify-center border-t border-[#22262C] p-5 md:border-l md:border-t-0">
+                <DevMascotSlot />
+              </div>
+            ) : null}
+          </div>
+          <details className="border-t border-[#22262C]">
+            <summary className="cursor-pointer list-none px-5 py-4 font-mono text-[13px] text-[#B4BBC4] outline-none hover:text-[#ECEEF0] focus-visible:ring-2 focus-visible:ring-[#343A42] focus-visible:ring-inset sm:px-8 [&::-webkit-details-marker]:hidden">
+              Pitch a strip →
+            </summary>
+            <ComicPitchForm />
+          </details>
         </div>
-        <ComicPitchForm />
       </section>
     </main>
   );

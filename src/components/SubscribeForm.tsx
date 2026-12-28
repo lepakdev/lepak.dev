@@ -44,7 +44,7 @@ export function SubscribeForm() {
 
   return (
     <form onSubmit={onSubmit} className="relative mt-8 max-w-[560px]" noValidate>
-      <p className="mb-3 text-[15px] leading-6 text-[#B4BBC4]">
+      <p className="mb-3 text-[14px] leading-6 text-[#7D8590]">
         Get new spotlights, technical notes, and KL Lepak & Ship dates. Low volume, no spam.
       </p>
       <HoneypotField />
