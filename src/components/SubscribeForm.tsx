@@ -1,0 +1,90 @@
+"use client";
+
+import { FormEvent, useState } from "react";
+import { HoneypotField } from "./HoneypotField";
+
+type Status = "idle" | "submitting" | "ok" | "invalid" | "error";
+
+export function SubscribeForm() {
+  const [status, setStatus] = useState<Status>("idle");
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const email = String(data.get("email") ?? "").trim();
+    const website = String(data.get("website") ?? "");
+
+    if (!email || !email.includes("@") || email.length > 254) {
+      setStatus("invalid");
+      return;
+    }
+
+    setStatus("submitting");
+    try {
+      const response = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, source: "hero", website }),
+      });
+      if (response.ok) {
+        setStatus("ok");
+        form.reset();
+        return;
+      }
+      if (response.status === 400) {
+        setStatus("invalid");
+        return;
+      }
+      setStatus("error");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="relative mt-8 max-w-[560px]" noValidate>
+      <p className="mb-3 text-[15px] leading-6 text-[#B4BBC4]">
+        Get new spotlights, technical notes, and KL Lepak & Ship dates. Low volume, no spam.
+      </p>
+      <HoneypotField />
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <label className="sr-only" htmlFor="subscribe-email">
+          Email
+        </label>
+        <input
+          id="subscribe-email"
+          name="email"
+          type="email"
+          required
+          maxLength={254}
+          placeholder="you@domain.com"
+          autoComplete="email"
+          className="min-h-[44px] flex-1 border border-[#22262C] bg-[#0B0C0E] px-3 font-mono text-[14px] text-[#ECEEF0] outline-none placeholder:text-[#7D8590] focus:border-[#343A42]"
+        />
+        <button
+          type="submit"
+          disabled={status === "submitting"}
+          className="min-h-[44px] bg-[#E09F3E] px-5 text-[14px] font-medium text-[#0B0C0E] disabled:opacity-70"
+        >
+          {status === "submitting" ? "Adding you..." : "Join list"}
+        </button>
+      </div>
+      {status === "ok" ? (
+        <p className="mt-3 text-[14px] text-[#B4BBC4]" role="status">
+          You are on the list. Expect occasional dispatches, never weekly filler.
+        </p>
+      ) : null}
+      {status === "invalid" ? (
+        <p className="mt-3 text-[14px] text-[#B4BBC4]" role="alert">
+          Enter a valid email address.
+        </p>
+      ) : null}
+      {status === "error" ? (
+        <p className="mt-3 text-[14px] text-[#B4BBC4]" role="alert">
+          Something broke on our end. Try again in a minute.
+        </p>
+      ) : null}
+    </form>
+  );
+}
