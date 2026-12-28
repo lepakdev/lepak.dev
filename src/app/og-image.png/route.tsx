@@ -55,7 +55,7 @@ export async function GET() {
               letterSpacing: "0.08em",
             }}
           >
-            KUALA LUMPUR · MALAYSIA
+            MALAYSIA · BASED IN KUALA LUMPUR
           </div>
           <div
             style={{
@@ -75,7 +75,7 @@ export async function GET() {
             style={{
               marginTop: 48,
               fontFamily: "Geist",
-              fontSize: 20,
+              fontSize: 16,
               color: "#B4BBC4",
               lineHeight: 1.45,
             }}
@@ -86,12 +86,12 @@ export async function GET() {
             style={{
               marginTop: 10,
               fontFamily: "Geist",
-              fontSize: 20,
+              fontSize: 16,
               color: "#B4BBC4",
               lineHeight: 1.45,
             }}
           >
-            No pitch decks, no bootcamp noise. Just production code, honest technical writing, and good company in KL.
+            No pitch decks, no bootcamp noise. Just production code, honest technical writing, and good company from Penang to Kuching.
           </div>
         </div>
         <div

@@ -1,5 +1,5 @@
 export const SITE_DESCRIPTION =
-  "lepak.dev is a Kuala Lumpur developer collective for experienced Malaysian engineers shipping real systems: dev spotlights, technical notes, and Lepak & Ship nights.";
+  "lepak.dev is a Malaysian developer collective, based in Kuala Lumpur, for experienced engineers shipping real systems: dev spotlights, technical notes, and Lepak & Ship nights.";
 
 export function jsonLdScript(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");

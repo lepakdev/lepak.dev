@@ -111,7 +111,7 @@ export default async function ComicPage({ params }: ComicPageProps) {
         />
         <div className="mt-10 border border-[#22262C] bg-[#111316] pt-5">
           <ComicPitchForm
-            heading="Got a KL tech horror story?"
+            heading="Got a Malaysian tech horror story?"
             intro="Tell us the deploy, the meeting, or the requirement that still haunts you. If we draw it, we credit your name or handle."
             buttonLabel="Pitch your story"
           />

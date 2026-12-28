@@ -10,7 +10,7 @@ export function Footer() {
           >
             Vishnu Nambiar
           </a>
-          {" · "}
+          {", for developers across Malaysia · "}
           <a
             href="https://github.com/lepakdev"
             className="text-[#B4BBC4] underline-offset-2 hover:text-[#ECEEF0] hover:underline"

@@ -13,7 +13,7 @@ type SubscribeFormProps = {
 };
 
 export function SubscribeForm({
-  prompt = "Get new spotlights, technical notes, and KL Lepak & Ship dates. Low volume, no spam.",
+  prompt = "Get new spotlights, technical notes, and Lepak & Ship dates near you. Low volume, no spam.",
   buttonLabel = "Join list",
   confirmationMessage = "You are on the list. Expect occasional dispatches, never weekly filler.",
   source = "hero",

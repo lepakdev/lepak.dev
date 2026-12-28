@@ -15,7 +15,7 @@ export default function Home() {
     <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 sm:px-6">
       <section className="py-16 sm:py-20">
         <p className="font-mono text-[12px] tracking-[0.16em] text-[#7D8590]">
-          KUALA LUMPUR · MALAYSIA
+          MALAYSIA · BASED IN KUALA LUMPUR
         </p>
         <h1 className="mt-4 font-sans text-[clamp(2.25rem,5vw,3.75rem)] font-medium tracking-[-0.03em]">
           <span className="text-[#ECEEF0]">lepak</span>
@@ -26,7 +26,7 @@ export default function Home() {
           A quiet Malaysian developer collective for engineers who ship real systems.
         </p>
         <p className="mt-2 max-w-[640px] text-[18px] leading-7 text-[#B4BBC4]">
-          No pitch decks, no bootcamp noise. Just production code, honest technical writing, and good company in KL.
+          No pitch decks, no bootcamp noise. Just production code, honest technical writing, and good company from Penang to Kuching.
         </p>
         <SubscribeForm />
       </section>
@@ -73,7 +73,7 @@ export default function Home() {
                 Lepak & Ship, plus dev comics
               </h2>
               <p className="mt-4 max-w-[640px] text-[15px] leading-7 text-[#B4BBC4]">
-                Small, unscripted KL nights to grab teh tarik, open a laptop, and ship side by side, alongside dry Malaysian dev comics drawn from real engineering life. Join the mailing list above for the first invite.
+                Small, unscripted nights to grab teh tarik, open a laptop, and ship side by side. First in KL, then wherever Malaysian devs gather. Plus dry Malaysian dev comics drawn from real engineering life. Join the mailing list above for the first invite.
               </p>
             </div>
             {showMascot ? (
