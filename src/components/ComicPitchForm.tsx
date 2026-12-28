@@ -5,7 +5,17 @@ import { HoneypotField } from "./HoneypotField";
 
 type Status = "idle" | "submitting" | "ok" | "error";
 
-export function ComicPitchForm() {
+type ComicPitchFormProps = {
+  heading?: string;
+  intro?: string;
+  buttonLabel?: string;
+};
+
+export function ComicPitchForm({
+  heading = "Pitch a strip for The dev called Dev",
+  intro = "Got a Malaysian dev pain point, a cursed sprint story, or a production war story worth drawing? Pitch it below. If we draw it, we credit your name or handle.",
+  buttonLabel = "Pitch idea",
+}: ComicPitchFormProps) {
   const [status, setStatus] = useState<Status>("idle");
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -36,11 +46,9 @@ export function ComicPitchForm() {
 
   return (
     <div className="px-5 pb-5 sm:px-8 sm:pb-8">
-      <h3 className="text-[18px] font-medium text-[#ECEEF0]">
-        Pitch a strip for The dev called Dev
-      </h3>
+      <h3 className="text-[18px] font-medium text-[#ECEEF0]">{heading}</h3>
       <p className="mt-2 max-w-[720px] text-[14px] leading-6 text-[#B4BBC4]">
-        Got a Malaysian dev pain point, a cursed sprint story, or a production war story worth drawing? Pitch it below. If we draw it, we credit your name or handle.
+        {intro}
       </p>
       <form onSubmit={onSubmit} className="relative mt-4 flex flex-col gap-3" noValidate>
         <HoneypotField />
@@ -70,7 +78,7 @@ export function ComicPitchForm() {
           disabled={status === "submitting"}
           className="min-h-[44px] self-start bg-[#ECEEF0] px-4 text-[14px] font-medium text-[#0B0C0E] disabled:opacity-70"
         >
-          {status === "submitting" ? "Sending..." : "Pitch idea"}
+          {status === "submitting" ? "Sending..." : buttonLabel}
         </button>
         {status === "ok" ? (
           <p className="text-[14px] text-[#B4BBC4]" role="status">

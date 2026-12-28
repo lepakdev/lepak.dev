@@ -1,12 +1,25 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useId, useState } from "react";
 import { HoneypotField } from "./HoneypotField";
 
 type Status = "idle" | "submitting" | "ok" | "invalid" | "error";
 
-export function SubscribeForm() {
+type SubscribeFormProps = {
+  prompt?: string;
+  buttonLabel?: string;
+  confirmationMessage?: string;
+  source?: "hero" | "footer" | "notes" | "lepak";
+};
+
+export function SubscribeForm({
+  prompt = "Get new spotlights, technical notes, and KL Lepak & Ship dates. Low volume, no spam.",
+  buttonLabel = "Join list",
+  confirmationMessage = "You are on the list. Expect occasional dispatches, never weekly filler.",
+  source = "hero",
+}: SubscribeFormProps) {
   const [status, setStatus] = useState<Status>("idle");
+  const emailId = useId();
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -25,7 +38,7 @@ export function SubscribeForm() {
       const response = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, source: "hero", website }),
+        body: JSON.stringify({ email, source, website }),
       });
       if (response.ok) {
         setStatus("ok");
@@ -44,16 +57,14 @@ export function SubscribeForm() {
 
   return (
     <form onSubmit={onSubmit} className="relative mt-8 max-w-[560px]" noValidate>
-      <p className="mb-3 text-[14px] leading-6 text-[#7D8590]">
-        Get new spotlights, technical notes, and KL Lepak & Ship dates. Low volume, no spam.
-      </p>
+      <p className="mb-3 text-[14px] leading-6 text-[#7D8590]">{prompt}</p>
       <HoneypotField />
       <div className="flex flex-col gap-2 sm:flex-row">
-        <label className="sr-only" htmlFor="subscribe-email">
+        <label className="sr-only" htmlFor={emailId}>
           Email
         </label>
         <input
-          id="subscribe-email"
+          id={emailId}
           name="email"
           type="email"
           required
@@ -67,12 +78,12 @@ export function SubscribeForm() {
           disabled={status === "submitting"}
           className="min-h-[44px] bg-[#E09F3E] px-5 text-[14px] font-medium text-[#0B0C0E] disabled:opacity-70"
         >
-          {status === "submitting" ? "Adding you..." : "Join list"}
+          {status === "submitting" ? "Adding you..." : buttonLabel}
         </button>
       </div>
       {status === "ok" ? (
         <p className="mt-3 text-[14px] text-[#B4BBC4]" role="status">
-          You are on the list. Expect occasional dispatches, never weekly filler.
+          {confirmationMessage}
         </p>
       ) : null}
       {status === "invalid" ? (

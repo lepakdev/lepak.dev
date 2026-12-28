@@ -23,6 +23,9 @@ export function Header() {
               Notes
             </Link>
           ) : null}
+          <Link href="/comics" className="whitespace-nowrap hover:text-[#ECEEF0]">
+            Comics
+          </Link>
           <Link href="/#lepak" className="whitespace-nowrap hover:text-[#ECEEF0]">
             Lepak
           </Link>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ComicPitchForm } from "@/components/ComicPitchForm";
 import { DevMascotSlot, hasDevMascot } from "@/components/DevMascotSlot";
 import { NominationForm } from "@/components/NominationForm";
@@ -81,12 +82,22 @@ export default function Home() {
               </div>
             ) : null}
           </div>
-          <details className="border-t border-[#22262C]">
-            <summary className="cursor-pointer list-none px-5 py-4 font-mono text-[13px] text-[#B4BBC4] outline-none hover:text-[#ECEEF0] focus-visible:ring-2 focus-visible:ring-[#343A42] focus-visible:ring-inset sm:px-8 [&::-webkit-details-marker]:hidden">
-              Pitch a strip →
-            </summary>
-            <ComicPitchForm />
-          </details>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#22262C] px-5 py-4 sm:px-8">
+            <Link
+              href="/comics"
+              className="font-mono text-[13px] text-[#B4BBC4] hover:text-[#ECEEF0]"
+            >
+              Read the comics →
+            </Link>
+            <details className="min-w-0 flex-1">
+              <summary className="cursor-pointer list-none font-mono text-[13px] text-[#B4BBC4] outline-none hover:text-[#ECEEF0] focus-visible:ring-2 focus-visible:ring-[#343A42] focus-visible:ring-inset [&::-webkit-details-marker]:hidden">
+                Pitch a strip →
+              </summary>
+              <div className="mt-4">
+                <ComicPitchForm />
+              </div>
+            </details>
+          </div>
         </div>
       </section>
     </main>

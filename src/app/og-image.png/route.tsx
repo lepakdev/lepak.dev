@@ -16,7 +16,7 @@ export async function GET() {
     loadFont("Geist-Medium.ttf"),
     loadFont("JetBrainsMono-Regular.ttf"),
   ]);
-  const footer = ogFooterLabels(getAllNotes().length).join("     ");
+  const footer = ogFooterLabels(getAllNotes().length).join(" · ");
 
   return new ImageResponse(
     (
