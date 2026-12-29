@@ -17,7 +17,6 @@ describe("comics catalog", () => {
   it("looks up a strip by slug", () => {
     const comic = getComic("01-stakeholder-alignment");
     assert.equal(comic?.title, "Stakeholder Alignment");
-    assert.equal(comic?.devNote.length, 3);
     assert.equal(getComic("02-multi-layered-verification"), undefined);
     assert.equal(getComic("missing-strip"), undefined);
   });

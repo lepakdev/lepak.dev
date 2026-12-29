@@ -32,6 +32,9 @@ export function Footer() {
           /feed.xml
         </a>
       </div>
+      <p className="mx-auto max-w-[1120px] px-4 pb-6 text-[12px] text-[#7D8590] sm:px-6">
+        © 2026 lepak.dev. All rights reserved.
+      </p>
     </footer>
   );
 }
