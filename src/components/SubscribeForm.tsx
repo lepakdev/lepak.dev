@@ -1,6 +1,10 @@
 "use client";
 
 import { FormEvent, useId, useState } from "react";
+import {
+  SUBSCRIBE_BAD_REQUEST,
+  submitFailureMessage,
+} from "@/lib/form-validation";
 import { HoneypotField } from "./HoneypotField";
 
 type Status = "idle" | "submitting" | "ok" | "invalid" | "error";
@@ -19,6 +23,7 @@ export function SubscribeForm({
   source = "hero",
 }: SubscribeFormProps) {
   const [status, setStatus] = useState<Status>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
   const emailId = useId();
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -49,8 +54,10 @@ export function SubscribeForm({
         setStatus("invalid");
         return;
       }
+      setErrorMessage(submitFailureMessage(response.status, SUBSCRIBE_BAD_REQUEST));
       setStatus("error");
     } catch {
+      setErrorMessage(submitFailureMessage("network", SUBSCRIBE_BAD_REQUEST));
       setStatus("error");
     }
   }
@@ -71,7 +78,7 @@ export function SubscribeForm({
           maxLength={254}
           placeholder="you@domain.com"
           autoComplete="email"
-          className="min-h-[44px] flex-1 border border-[#22262C] bg-[#0B0C0E] px-3 font-mono text-[14px] text-[#ECEEF0] outline-none placeholder:text-[#7D8590] focus:border-[#343A42]"
+          className="min-h-[44px] flex-1 border border-[#22262C] bg-[#0B0C0E] px-3 font-mono text-[16px] text-[#ECEEF0] outline-none placeholder:text-[#7D8590] focus:border-[#343A42] sm:text-[14px]"
         />
         <button
           type="submit"
@@ -93,7 +100,7 @@ export function SubscribeForm({
       ) : null}
       {status === "error" ? (
         <p className="mt-3 text-[14px] text-[#B4BBC4]" role="alert">
-          Something broke on our end. Try again in a minute.
+          {errorMessage}
         </p>
       ) : null}
     </form>

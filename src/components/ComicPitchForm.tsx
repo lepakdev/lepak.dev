@@ -1,6 +1,11 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import {
+  PITCH_BAD_REQUEST,
+  submitFailureMessage,
+  validateComicPitch,
+} from "@/lib/form-validation";
 import { HoneypotField } from "./HoneypotField";
 
 type Status = "idle" | "submitting" | "ok" | "error";
@@ -11,17 +16,33 @@ type ComicPitchFormProps = {
   buttonLabel?: string;
 };
 
+const fieldClass =
+  "min-h-[44px] border border-[#22262C] bg-[#0B0C0E] px-3 font-mono text-[16px] text-[#ECEEF0] outline-none placeholder:text-[#7D8590] focus:border-[#343A42] sm:text-[14px]";
+
 export function ComicPitchForm({
   heading = "Pitch a strip for The dev called Dev",
   intro = "Got a Malaysian dev pain point, a cursed sprint story, or a production war story worth drawing? Pitch it below. If we draw it, we credit your name or handle.",
   buttonLabel = "Pitch idea",
 }: ComicPitchFormProps) {
   const [status, setStatus] = useState<Status>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+    const story = String(data.get("story") ?? "");
+    const errors = validateComicPitch(story);
+    setFieldErrors(errors);
+
+    if (errors.story) {
+      setStatus("idle");
+      const field = form.elements.namedItem("story");
+      if (field instanceof HTMLElement) field.focus();
+      return;
+    }
+
     setStatus("submitting");
     try {
       const response = await fetch("/api/comic-pitch", {
@@ -29,17 +50,20 @@ export function ComicPitchForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           creditHandle: String(data.get("creditHandle") ?? ""),
-          story: String(data.get("story") ?? ""),
+          story,
           website: String(data.get("website") ?? ""),
         }),
       });
       if (response.ok) {
         setStatus("ok");
+        setErrorMessage("");
         form.reset();
         return;
       }
+      setErrorMessage(submitFailureMessage(response.status, PITCH_BAD_REQUEST));
       setStatus("error");
     } catch {
+      setErrorMessage(submitFailureMessage("network", PITCH_BAD_REQUEST));
       setStatus("error");
     }
   }
@@ -58,7 +82,7 @@ export function ComicPitchForm({
             name="creditHandle"
             maxLength={80}
             placeholder="e.g. Wei Ming / @weiming_dev (for credit if drawn)"
-            className="min-h-[44px] border border-[#22262C] bg-[#0B0C0E] px-3 font-mono text-[14px] text-[#ECEEF0] outline-none placeholder:text-[#7D8590] focus:border-[#343A42]"
+            className={fieldClass}
           />
         </label>
         <label className="flex flex-col gap-1.5 text-[13px] text-[#B4BBC4]">
@@ -70,8 +94,14 @@ export function ComicPitchForm({
             maxLength={600}
             rows={4}
             placeholder="The Friday 5pm deploy, the 'quick' stakeholder tweak, or the bug nobody can explain."
-            className="min-h-[44px] border border-[#22262C] bg-[#0B0C0E] px-3 py-2 font-mono text-[14px] text-[#ECEEF0] outline-none placeholder:text-[#7D8590] focus:border-[#343A42]"
+            aria-invalid={fieldErrors.story ? true : undefined}
+            className={`${fieldClass} py-2`}
           />
+          {fieldErrors.story ? (
+            <span className="text-[13px] text-[#B4BBC4]" role="alert">
+              {fieldErrors.story}
+            </span>
+          ) : null}
         </label>
         <button
           type="submit"
@@ -87,7 +117,7 @@ export function ComicPitchForm({
         ) : null}
         {status === "error" ? (
           <p className="text-[14px] text-[#B4BBC4]" role="alert">
-            Could not send that just now. Check the fields and try again.
+            {errorMessage}
           </p>
         ) : null}
       </form>

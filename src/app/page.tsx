@@ -3,9 +3,10 @@ import { ComicPitchForm } from "@/components/ComicPitchForm";
 import { DevMascotSlot, hasDevMascot } from "@/components/DevMascotSlot";
 import { NominationForm } from "@/components/NominationForm";
 import { NotesLedger } from "@/components/NotesLedger";
+import { SectionMarker } from "@/components/SectionMarker";
 import { SubscribeForm } from "@/components/SubscribeForm";
 import { getAllNotes } from "@/lib/notes";
-import { lepakSectionLabel } from "@/lib/sections";
+import { hasPublishedNotes } from "@/lib/sections";
 
 export default function Home() {
   const showMascot = hasDevMascot();
@@ -34,9 +35,7 @@ export default function Home() {
       <section id="spotlights" className="border-t border-[#22262C] py-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_420px]">
           <div>
-            <p className="font-mono text-[12px] tracking-[0.14em] text-[#7D8590]">
-              01 / SPOTLIGHTS
-            </p>
+            <SectionMarker index="01" label="SPOTLIGHTS" />
             <h2 className="mt-3 text-[28px] font-medium tracking-tight text-[#ECEEF0]">
               Malaysian builders, interviewed by an AI
             </h2>
@@ -66,9 +65,10 @@ export default function Home() {
             }`}
           >
             <div className="p-5 sm:p-8">
-              <p className="font-mono text-[12px] tracking-[0.14em] text-[#7D8590]">
-                {lepakSectionLabel(noteCount)}
-              </p>
+              <SectionMarker
+                index={hasPublishedNotes(noteCount) ? "03" : "02"}
+                label="LEPAK"
+              />
               <h2 className="mt-3 text-[28px] font-medium tracking-tight text-[#ECEEF0]">
                 Lepak & Ship, plus dev comics
               </h2>
@@ -82,14 +82,14 @@ export default function Home() {
               </div>
             ) : null}
           </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#22262C] px-5 py-4 sm:px-8">
+          <div className="flex flex-wrap items-start gap-x-6 gap-y-2 border-t border-[#22262C] px-5 py-4 sm:px-8">
             <Link
               href="/comics"
               className="font-mono text-[13px] text-[#B4BBC4] hover:text-[#ECEEF0]"
             >
               Read the comics →
             </Link>
-            <details className="min-w-0 flex-1">
+            <details className="min-w-0 flex-1 open:basis-full open:w-full">
               <summary className="cursor-pointer list-none font-mono text-[13px] text-[#B4BBC4] outline-none hover:text-[#ECEEF0] focus-visible:ring-2 focus-visible:ring-[#343A42] focus-visible:ring-inset [&::-webkit-details-marker]:hidden">
                 Pitch a strip →
               </summary>

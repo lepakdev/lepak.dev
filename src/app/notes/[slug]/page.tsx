@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getNote, getNotes } from "@/lib/notes";
+import { SectionMarker } from "@/components/SectionMarker";
+import { getAllNotes, getNote, getNotes } from "@/lib/notes";
+import { hasPublishedNotes } from "@/lib/sections";
 
 type NotePageProps = {
   params: Promise<{ slug: string }>;
@@ -24,14 +26,13 @@ export async function generateMetadata({
 
 export default async function NotePage({ params }: NotePageProps) {
   const { slug } = await params;
+  if (!hasPublishedNotes(getAllNotes().length)) notFound();
   const note = getNote(slug);
   if (!note) notFound();
 
   return (
     <main className="mx-auto w-full max-w-[760px] flex-1 px-4 py-16 sm:px-6">
-      <p className="font-mono text-[12px] tracking-[0.14em] text-[#7D8590]">
-        02 / NOTES
-      </p>
+      <SectionMarker index="02" label="NOTES" />
       <h1 className="mt-3 text-[32px] font-medium tracking-tight text-[#ECEEF0]">
         {note.title}
       </h1>

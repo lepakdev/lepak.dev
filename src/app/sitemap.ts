@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
 import { getComics } from "@/lib/comics";
-import { getNotes } from "@/lib/notes";
+import { getAllNotes } from "@/lib/notes";
+import { hasPublishedNotes } from "@/lib/sections";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const notes = getNotes().map((note) => ({
+  const publishedNotes = getAllNotes();
+  const notes = publishedNotes.map((note) => ({
     url: `https://lepak.dev/notes/${note.slug}`,
     lastModified: note.date || undefined,
   }));
@@ -13,10 +15,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: "https://lepak.dev" },
-    { url: "https://lepak.dev/notes" },
+    ...(hasPublishedNotes(publishedNotes.length)
+      ? [{ url: "https://lepak.dev/notes" }, ...notes]
+      : []),
     { url: "https://lepak.dev/comics" },
     { url: "https://lepak.dev/feed.xml" },
-    ...notes,
     ...comics,
   ];
 }

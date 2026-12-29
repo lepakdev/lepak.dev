@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { SectionMarker } from "@/components/SectionMarker";
 import { getAllNotes } from "@/lib/notes";
-import { notesSectionLabel } from "@/lib/sections";
 
 export function NotesLedger() {
   const notes = getAllNotes();
@@ -10,9 +10,7 @@ export function NotesLedger() {
     <section id="notes" className="border-t border-[#22262C] py-16">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-[12px] tracking-[0.14em] text-[#7D8590]">
-            {notesSectionLabel()}
-          </p>
+          <SectionMarker index="02" label="NOTES" />
           <h2 className="mt-3 text-[28px] font-medium tracking-tight text-[#ECEEF0]">
             Technical dispatches
           </h2>

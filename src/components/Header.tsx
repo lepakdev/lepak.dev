@@ -15,18 +15,18 @@ export function Header() {
           lepak.dev
         </Link>
         <nav className="flex shrink-0 flex-nowrap items-center gap-3 font-mono text-[11px] text-[#B4BBC4] sm:gap-6 sm:text-[12px]">
-          <Link href="/#spotlights" className="whitespace-nowrap hover:text-[#ECEEF0]">
+          <Link href="/#spotlights" className="inline-flex min-h-[44px] items-center whitespace-nowrap hover:text-[#ECEEF0]">
             Spotlights
           </Link>
           {showNotes ? (
-            <Link href="/#notes" className="whitespace-nowrap hover:text-[#ECEEF0]">
+            <Link href="/#notes" className="inline-flex min-h-[44px] items-center whitespace-nowrap hover:text-[#ECEEF0]">
               Notes
             </Link>
           ) : null}
-          <Link href="/comics" className="whitespace-nowrap hover:text-[#ECEEF0]">
+          <Link href="/comics" className="inline-flex min-h-[44px] items-center whitespace-nowrap hover:text-[#ECEEF0]">
             Comics
           </Link>
-          <Link href="/#lepak" className="whitespace-nowrap hover:text-[#ECEEF0]">
+          <Link href="/#lepak" className="inline-flex min-h-[44px] items-center whitespace-nowrap hover:text-[#ECEEF0]">
             Lepak
           </Link>
         </nav>
