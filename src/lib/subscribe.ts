@@ -4,6 +4,7 @@ import { jsonError, jsonOk } from "./parse-body";
 import {
   WELCOME_FROM,
   WELCOME_HTML,
+  WELCOME_REPLY_TO,
   WELCOME_SUBJECT,
   WELCOME_TEXT,
 } from "./welcome-email";
@@ -73,6 +74,7 @@ export async function sendWelcomeEmail(email: string): Promise<void> {
   const resend = new Resend(apiKey);
   const { error } = await resend.emails.send({
     from: WELCOME_FROM,
+    replyTo: WELCOME_REPLY_TO,
     to: email,
     subject: WELCOME_SUBJECT,
     text: WELCOME_TEXT,
