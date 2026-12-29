@@ -94,7 +94,7 @@ export default function Home() {
                 Pitch a strip →
               </summary>
               <div className="mt-4">
-                <ComicPitchForm />
+                <ComicPitchForm flush />
               </div>
             </details>
           </div>

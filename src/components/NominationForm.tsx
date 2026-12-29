@@ -107,10 +107,11 @@ export function NominationForm() {
             maxLength={80}
             placeholder="e.g. Aiman / @aiman_dev"
             aria-invalid={fieldErrors.handle ? true : undefined}
+            aria-describedby={fieldErrors.handle ? "nominate-handle-error" : undefined}
             className={fieldClass}
           />
           {fieldErrors.handle ? (
-            <span className="text-[13px] text-[#B4BBC4]" role="alert">
+            <span id="nominate-handle-error" className="text-[13px] text-[#B4BBC4]" role="alert">
               {fieldErrors.handle}
             </span>
           ) : null}
@@ -123,10 +124,11 @@ export function NominationForm() {
             maxLength={255}
             placeholder="https://github.com/... or https://x.com/..."
             aria-invalid={fieldErrors.profileUrl ? true : undefined}
+            aria-describedby={fieldErrors.profileUrl ? "nominate-profile-url-error" : undefined}
             className={fieldClass}
           />
           {fieldErrors.profileUrl ? (
-            <span className="text-[13px] text-[#B4BBC4]" role="alert">
+            <span id="nominate-profile-url-error" className="text-[13px] text-[#B4BBC4]" role="alert">
               {fieldErrors.profileUrl}
             </span>
           ) : null}
@@ -139,10 +141,11 @@ export function NominationForm() {
             maxLength={500}
             placeholder="A repo, a production system, an open-source tool, or a hard problem they solved."
             aria-invalid={fieldErrors.shipped ? true : undefined}
+            aria-describedby={fieldErrors.shipped ? "nominate-shipped-error" : undefined}
             className={fieldClass}
           />
           {fieldErrors.shipped ? (
-            <span className="text-[13px] text-[#B4BBC4]" role="alert">
+            <span id="nominate-shipped-error" className="text-[13px] text-[#B4BBC4]" role="alert">
               {fieldErrors.shipped}
             </span>
           ) : null}

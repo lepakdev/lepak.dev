@@ -25,6 +25,7 @@ export function SubscribeForm({
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const emailId = useId();
+  const emailErrorId = `${emailId}-error`;
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -35,6 +36,8 @@ export function SubscribeForm({
 
     if (!email || !email.includes("@") || email.length > 254) {
       setStatus("invalid");
+      const field = form.elements.namedItem("email");
+      if (field instanceof HTMLElement) field.focus();
       return;
     }
 
@@ -78,6 +81,8 @@ export function SubscribeForm({
           maxLength={254}
           placeholder="you@domain.com"
           autoComplete="email"
+          aria-invalid={status === "invalid" ? true : undefined}
+          aria-describedby={status === "invalid" ? emailErrorId : undefined}
           className="min-h-[44px] flex-1 border border-[#22262C] bg-[#0B0C0E] px-3 font-mono text-[16px] text-[#ECEEF0] outline-none placeholder:text-[#7D8590] focus:border-[#343A42] sm:text-[14px]"
         />
         <button
@@ -94,7 +99,7 @@ export function SubscribeForm({
         </p>
       ) : null}
       {status === "invalid" ? (
-        <p className="mt-3 text-[14px] text-[#B4BBC4]" role="alert">
+        <p id={emailErrorId} className="mt-3 text-[14px] text-[#B4BBC4]" role="alert">
           Enter a valid email address.
         </p>
       ) : null}
