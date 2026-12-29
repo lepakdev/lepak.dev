@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { handleSubscribe } from "../src/lib/subscribe";
+import { WELCOME_FROM } from "../src/lib/welcome-email";
 
 describe("POST /api/subscribe", () => {
   it("returns silent 200 on honeypot without inserting", async () => {
@@ -69,5 +70,9 @@ describe("POST /api/subscribe", () => {
     assert.equal(response.status, 200);
     assert.deepEqual(await response.json(), { ok: true });
     assert.equal(welcomed, 0);
+  });
+
+  it("sends welcome mail from the verified root domain", () => {
+    assert.equal(WELCOME_FROM, "lepak.dev <hello@lepak.dev>");
   });
 });

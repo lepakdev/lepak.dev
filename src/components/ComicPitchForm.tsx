@@ -14,6 +14,7 @@ type ComicPitchFormProps = {
   heading?: string;
   intro?: string;
   buttonLabel?: string;
+  flush?: boolean;
 };
 
 const fieldClass =
@@ -23,10 +24,12 @@ export function ComicPitchForm({
   heading = "Pitch a strip for The dev called Dev",
   intro = "Got a Malaysian dev pain point, a cursed sprint story, or a production war story worth drawing? Pitch it below. If we draw it, we credit your name or handle.",
   buttonLabel = "Pitch idea",
+  flush = false,
 }: ComicPitchFormProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const storyErrorId = "comic-story-error";
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -69,7 +72,7 @@ export function ComicPitchForm({
   }
 
   return (
-    <div className="px-5 pb-5 sm:px-8 sm:pb-8">
+    <div className={flush ? "pb-5 sm:pb-8" : "px-5 pb-5 sm:px-8 sm:pb-8"}>
       <h3 className="text-[18px] font-medium text-[#ECEEF0]">{heading}</h3>
       <p className="mt-2 max-w-[720px] text-[14px] leading-6 text-[#B4BBC4]">
         {intro}
@@ -95,10 +98,11 @@ export function ComicPitchForm({
             rows={4}
             placeholder="The Friday 5pm deploy, the 'quick' stakeholder tweak, or the bug nobody can explain."
             aria-invalid={fieldErrors.story ? true : undefined}
+            aria-describedby={fieldErrors.story ? storyErrorId : undefined}
             className={`${fieldClass} py-2`}
           />
           {fieldErrors.story ? (
-            <span className="text-[13px] text-[#B4BBC4]" role="alert">
+            <span id={storyErrorId} className="text-[13px] text-[#B4BBC4]" role="alert">
               {fieldErrors.story}
             </span>
           ) : null}
