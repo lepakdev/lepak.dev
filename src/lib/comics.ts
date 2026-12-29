@@ -4,7 +4,6 @@ export type Comic = {
   title: string;
   image: string;
   alt: string;
-  devNote: [string, string, string];
 };
 
 const COMICS: Comic[] = [
@@ -14,11 +13,6 @@ const COMICS: Comic[] = [
     title: "Stakeholder Alignment",
     image: "/comics/01-stakeholder-alignment.jpg",
     alt: "Four-panel comic: a new Head of Tech Delivery leaves a checkout 500 incident to the engineer and goes to update the slide deck.",
-    devNote: [
-      "Whoever holds the pager decides rollback or hotfix, not whoever holds the slide deck.",
-      "If checkout is returning 500s after a release, roll back first and debug on a stable build. Hotfixing forward under pressure is how one incident becomes two.",
-      "Name an incident owner before the release goes out, and agree in writing that they can roll back without waiting for approval.",
-    ],
   },
 ];
 

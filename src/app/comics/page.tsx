@@ -6,7 +6,7 @@ import { comicIndexLabel, getComics } from "@/lib/comics";
 export const metadata: Metadata = {
   title: "The dev called Dev · lepak.dev",
   description:
-    "The dev called Dev: dry four-panel comics about Malaysian software teams, with a dev note on the real engineering lesson behind each strip.",
+    "The dev called Dev: dry four-panel comics about Malaysian software teams, drawn from real engineering life.",
 };
 
 export default function ComicsPage() {
@@ -18,7 +18,7 @@ export default function ComicsPage() {
         The dev called Dev
       </h1>
       <p className="mt-3 max-w-[640px] text-[15px] leading-7 text-[#B4BBC4]">
-        Four-panel strips about shipping software in Malaysia, each with a short note on the engineering underneath the joke.
+        Four-panel strips about shipping software in Malaysia, drawn from real engineering life.
       </p>
       <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
         {comics.map((comic) => (
