@@ -77,22 +77,24 @@ export default async function ComicPage({ params }: ComicPageProps) {
           priority
         />
       </div>
-      <nav className="mx-auto mt-6 flex max-w-[680px] items-center justify-between gap-4 font-mono text-[13px] text-[#B4BBC4]">
-        {prev ? (
-          <Link href={`/comics/${prev.slug}`} className="hover:text-[#ECEEF0]">
-            ← Previous strip
-          </Link>
-        ) : (
-          <span />
-        )}
-        {next ? (
-          <Link href={`/comics/${next.slug}`} className="hover:text-[#ECEEF0]">
-            Next strip →
-          </Link>
-        ) : (
-          <span />
-        )}
-      </nav>
+      {prev || next ? (
+        <nav className="mx-auto mt-6 flex max-w-[680px] items-center justify-between gap-4 font-mono text-[13px] text-[#B4BBC4]">
+          {prev ? (
+            <Link href={`/comics/${prev.slug}`} className="hover:text-[#ECEEF0]">
+              ← Previous strip
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next ? (
+            <Link href={`/comics/${next.slug}`} className="hover:text-[#ECEEF0]">
+              Next strip →
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+      ) : null}
 
       <section className="mx-auto mt-12 max-w-[680px] border-t border-[#22262C] pt-8">
         <p className="font-mono text-[12px] tracking-[0.14em] text-[#7D8590]">
