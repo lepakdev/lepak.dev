@@ -20,18 +20,6 @@ const COMICS: Comic[] = [
       "Name an incident owner before the release goes out, and agree in writing that they can roll back without waiting for approval.",
     ],
   },
-  {
-    number: 2,
-    slug: "02-multi-layered-verification",
-    title: "Multi-Layered Verification",
-    image: "/comics/02-multi-layered-verification.jpg",
-    alt: "Four-panel comic: a manager asks for multi-layered age verification tomorrow, and the suggested fix is two stacked age popups.",
-    devNote: [
-      "A client-side age popup verifies nothing. Anyone can click Yes, and anyone can edit the request. Every age check has to be enforced on the server.",
-      "eKYC with a liveness check gives the strongest assurance but adds friction and personal data you must protect. MyDigital ID can reduce that friction where it is supported. Choose based on risk, not on a deadline.",
-      "Store the verification result, not the IC photo. Keep the least data you need, log who verified what and when, and have a re-check path when a result is disputed.",
-    ],
-  },
 ];
 
 export function getComics(): Comic[] {
