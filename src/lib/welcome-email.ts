@@ -1,7 +1,32 @@
+import { getLatestReleasedComic, comicIndexLabel } from "./comics";
+import {
+  EMAIL_UNSUBSCRIBE_MAILTO,
+  renderWelcomeEmail,
+  welcomeEmailText,
+  type EmailStrip,
+} from "./email-html";
+
 export const WELCOME_FROM = "lepak.dev <hello@lepak.dev>";
 export const WELCOME_REPLY_TO = "baghavan@gmail.com";
-export const WELCOME_SUBJECT = "lepak.dev";
-export const WELCOME_TEXT =
-  "You are on the list. Expect occasional dispatches, never weekly filler.";
-export const WELCOME_HTML =
-  "<p>You are on the list. Expect occasional dispatches, never weekly filler.</p>";
+export const WELCOME_SUBJECT = "You're in. Here's the latest strip.";
+export const WELCOME_LIST_UNSUBSCRIBE = `<${EMAIL_UNSUBSCRIBE_MAILTO}>`;
+
+export function latestWelcomeStrip(): EmailStrip {
+  const comic = getLatestReleasedComic();
+  return {
+    numberLabel: comicIndexLabel(comic.number),
+    dateLabel: comic.releasedOn,
+    title: comic.title,
+    imageUrl: `https://lepak.dev${comic.emailImage}`,
+    alt: comic.emailAlt,
+    stripUrl: `https://lepak.dev/comics/${comic.slug}`,
+  };
+}
+
+export function welcomeEmailHtml(): string {
+  return renderWelcomeEmail(latestWelcomeStrip());
+}
+
+export function welcomeEmailPlainText(): string {
+  return welcomeEmailText(latestWelcomeStrip());
+}
