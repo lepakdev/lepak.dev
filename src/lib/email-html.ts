@@ -22,17 +22,24 @@ function escapeHtml(value: string): string {
     .replace(/"/g, "&quot;");
 }
 
-function wordmarkRow(strip: EmailStrip): string {
+function wordmarkMark(): string {
+  return `lepak<span style="color:#E09F3E;">.</span>dev`;
+}
+
+function wordmarkRow(strip?: EmailStrip): string {
+  const meta = strip
+    ? `<td align="right" style="font-family:${FONT_MONO};font-size:12px;line-height:1.4;color:#6B6F76;">
+                    ${escapeHtml(strip.numberLabel)} · ${escapeHtml(strip.dateLabel)}
+                  </td>`
+    : "";
   return `<tr>
             <td style="padding:0 0 24px 0;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
                   <td align="left" style="font-family:${FONT_MONO};font-size:15px;line-height:1.4;color:#1A1A1A;">
-                    lepak<span style="color:#E09F3E;">.</span>dev
+                    ${wordmarkMark()}
                   </td>
-                  <td align="right" style="font-family:${FONT_MONO};font-size:12px;line-height:1.4;color:#6B6F76;">
-                    ${escapeHtml(strip.numberLabel)} · ${escapeHtml(strip.dateLabel)}
-                  </td>
+                  ${meta}
                 </tr>
               </table>
             </td>
@@ -55,11 +62,35 @@ function footerRow(unsubscribeHref: string): string {
   return `<tr>
             <td style="padding:24px 0 0 0;border-top:1px solid #E5E5E5;font-family:${FONT_SANS};font-size:12px;line-height:1.5;color:#6B6F76;">
               You subscribed at lepak.dev to see new strips 24 hours before X.
-              <a href="${unsubscribeHref}" style="${linkStyle}">Unsubscribe</a>
+              <a href="${escapeHtml(unsubscribeHref)}" style="${linkStyle}">Unsubscribe</a>
               · © 2026 lepak.dev. All rights reserved. · Kuala Lumpur, Malaysia
             </td>
           </tr>`;
 }
+
+function confirmFooterRow(): string {
+  return `<tr>
+            <td style="padding:24px 0 0 0;border-top:1px solid #E5E5E5;font-family:${FONT_SANS};font-size:12px;line-height:1.5;color:#6B6F76;">
+              Someone signed up at lepak.dev with this address. © 2026 lepak.dev. All rights reserved. · Kuala Lumpur, Malaysia
+            </td>
+          </tr>`;
+}
+
+function confirmButtonRow(confirmUrl: string): string {
+  return `<tr>
+            <td style="padding:8px 0 24px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" bgcolor="#1A1A1A" style="background-color:#1A1A1A;border:1px solid #1A1A1A;">
+                    <a href="${escapeHtml(confirmUrl)}" style="display:inline-block;padding:12px 20px;font-family:${FONT_SANS};font-size:16px;line-height:1.25;color:#FFFFFF;background-color:#1A1A1A;text-decoration:none;border:1px solid #1A1A1A;">Confirm subscription</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>`;
+}
+
+const PREHEADER_FILLER = "&#847;&zwnj;&nbsp;".repeat(100);
 
 function shell(preheader: string, inner: string): string {
   return `<!DOCTYPE html>
@@ -73,6 +104,7 @@ function shell(preheader: string, inner: string): string {
   </head>
   <body style="margin:0;padding:0;background:#FFFFFF;color:#1A1A1A;">
     <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(preheader)}</div>
+    <span style="display:none;max-height:0;overflow:hidden;">${PREHEADER_FILLER}</span>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FFFFFF;">
       <tr>
         <td align="center" style="padding:24px 12px;">
@@ -94,7 +126,10 @@ function bodyParagraph(text: string): string {
           </tr>`;
 }
 
-export function renderWelcomeEmail(strip: EmailStrip): string {
+export function renderWelcomeEmail(
+  strip: EmailStrip,
+  unsubscribeHref: string,
+): string {
   return shell(
     "New strips land here a day before they hit X.",
     [
@@ -105,7 +140,7 @@ export function renderWelcomeEmail(strip: EmailStrip): string {
       ),
       bodyParagraph("You see every strip 24 hours before it goes up on X."),
       bodyParagraph("Hit reply and say hi. A human reads these."),
-      footerRow(EMAIL_UNSUBSCRIBE_MAILTO),
+      footerRow(unsubscribeHref),
     ].join(""),
   );
 }
@@ -132,7 +167,39 @@ export function renderDispatchEmail(
   );
 }
 
-export function welcomeEmailText(strip: EmailStrip): string {
+export function renderConfirmEmail(confirmUrl: string): string {
+  return shell(
+    "One click, then new strips arrive a day before X.",
+    [
+      wordmarkRow(),
+      bodyParagraph(
+        "Confirm this address and new strips of The dev called Dev will reach you a day before they hit X.",
+      ),
+      bodyParagraph("The link works once and expires in 48 hours."),
+      confirmButtonRow(confirmUrl),
+      bodyParagraph("Didn't sign up? Ignore this email and nothing happens."),
+      confirmFooterRow(),
+    ].join(""),
+  );
+}
+
+export function confirmEmailText(confirmUrl: string): string {
+  return [
+    "Confirm this address and new strips of The dev called Dev will reach you a day before they hit X.",
+    "The link works once and expires in 48 hours.",
+    "",
+    `Confirm subscription: ${confirmUrl}`,
+    "",
+    "Didn't sign up? Ignore this email and nothing happens.",
+    "",
+    "Someone signed up at lepak.dev with this address. © 2026 lepak.dev. All rights reserved. · Kuala Lumpur, Malaysia",
+  ].join("\n");
+}
+
+export function welcomeEmailText(
+  strip: EmailStrip,
+  unsubscribeHref: string,
+): string {
   return [
     "You'll get each new strip of The dev called Dev, at most twice a week. No strip, no email.",
     "You see every strip 24 hours before it goes up on X.",
@@ -141,6 +208,6 @@ export function welcomeEmailText(strip: EmailStrip): string {
     `${strip.numberLabel} · ${strip.title}`,
     strip.stripUrl,
     "",
-    "You subscribed at lepak.dev to see new strips 24 hours before X. Unsubscribe: mailto:hello@lepak.dev?subject=unsubscribe · © 2026 lepak.dev. All rights reserved. · Kuala Lumpur, Malaysia",
+    `You subscribed at lepak.dev to see new strips 24 hours before X. Unsubscribe: ${unsubscribeHref} · © 2026 lepak.dev. All rights reserved. · Kuala Lumpur, Malaysia`,
   ].join("\n");
 }
