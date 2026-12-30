@@ -12,14 +12,12 @@ type Status = "idle" | "submitting" | "ok" | "invalid" | "error";
 type SubscribeFormProps = {
   prompt?: string;
   buttonLabel?: string;
-  confirmationMessage?: string;
   source?: "hero" | "footer" | "notes" | "lepak";
 };
 
 export function SubscribeForm({
   prompt = "Get new spotlights, technical notes, and Lepak & Ship dates near you. Low volume, no spam.",
   buttonLabel = "Join list",
-  confirmationMessage = "You are on the list. Expect occasional dispatches, never weekly filler.",
   source = "hero",
 }: SubscribeFormProps) {
   const [status, setStatus] = useState<Status>("idle");
@@ -66,7 +64,12 @@ export function SubscribeForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="relative mt-8 max-w-[560px]" noValidate>
+    <form
+      id="subscribe"
+      onSubmit={onSubmit}
+      className="relative mt-8 max-w-[560px]"
+      noValidate
+    >
       <p className="mb-3 text-[14px] leading-6 text-[#7D8590]">{prompt}</p>
       <HoneypotField />
       <div className="flex flex-col gap-2 sm:flex-row">
@@ -94,9 +97,15 @@ export function SubscribeForm({
         </button>
       </div>
       {status === "ok" ? (
-        <p className="mt-3 text-[14px] text-[#B4BBC4]" role="status">
-          {confirmationMessage}
-        </p>
+        <div className="mt-3" role="status">
+          <p className="text-[16px] font-medium text-[#ECEEF0]">
+            Check your inbox.
+          </p>
+          <p className="mt-1 text-[14px] leading-6 text-[#B4BBC4]">
+            We&apos;ve sent a confirmation link to that address. Click it within
+            48 hours to finish signing up. Not there? Check spam.
+          </p>
+        </div>
       ) : null}
       {status === "invalid" ? (
         <p id={emailErrorId} className="mt-3 text-[14px] text-[#B4BBC4]" role="alert">

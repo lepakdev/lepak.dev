@@ -100,7 +100,6 @@ export default async function ComicPage({ params }: ComicPageProps) {
         <SubscribeForm
           prompt="Get new strips a day early."
           buttonLabel="Subscribe"
-          confirmationMessage="You are in. Next strip lands in your inbox a day early."
           source="lepak"
         />
         <div className="mt-10 border border-[#22262C] bg-[#111316] pt-5">
