@@ -3,9 +3,11 @@ import { isHoneypotTripped } from "./honeypot";
 import { jsonError, jsonOk } from "./parse-body";
 import {
   WELCOME_FROM,
-  WELCOME_HTML,
+  WELCOME_LIST_UNSUBSCRIBE,
+  WELCOME_REPLY_TO,
   WELCOME_SUBJECT,
-  WELCOME_TEXT,
+  welcomeEmailHtml,
+  welcomeEmailPlainText,
 } from "./welcome-email";
 
 const subscribeSchema = z.object({
@@ -73,10 +75,14 @@ export async function sendWelcomeEmail(email: string): Promise<void> {
   const resend = new Resend(apiKey);
   const { error } = await resend.emails.send({
     from: WELCOME_FROM,
+    replyTo: WELCOME_REPLY_TO,
     to: email,
     subject: WELCOME_SUBJECT,
-    text: WELCOME_TEXT,
-    html: WELCOME_HTML,
+    text: welcomeEmailPlainText(),
+    html: welcomeEmailHtml(),
+    headers: {
+      "List-Unsubscribe": WELCOME_LIST_UNSUBSCRIBE,
+    },
   });
   if (error) {
     throw new Error("welcome email failed");
