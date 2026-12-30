@@ -12,7 +12,7 @@ Build a quiet, trusted Malaysian developer collective, based in Kuala Lumpur, wh
 | --- | --- | --- | --- |
 | Mailing-list subscribers | **2 rows** in `public.subscribers` (both `source = 'hero'`, added 29 Dec 2026). They may be test sign-ups. Confirmed count: **unknown** | **100** confirmed | 31 Mar 2027 |
 
-Measured by: `select count(*) from public.subscribers` on Supabase `lepak-dev`. **Double opt-in is locked in the spec but is not in the code.** `src/lib/subscribe.ts` inserts the row straight away and sends a welcome email through Resend, and the table has no confirmation column. Until confirmation exists, this count is "submitted", not "confirmed". Instrumentation needed: a `confirmed_at` column (or a confirmation token) and a confirm link in the welcome email.
+Measured by: `select count(*) from public.subscribers` on Supabase `lepak-dev`. **Double opt-in is now built (in this PR).**
 
 ## Subsystems
 
