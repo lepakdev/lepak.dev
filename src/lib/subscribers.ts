@@ -95,14 +95,12 @@ export async function consumeConfirmToken(hash: string, nowIso: string) {
 
 export async function markSubscriberUnsubscribed(identity: {
   id: string;
-  email: string;
 }): Promise<void> {
   const supabase = getServiceClient();
   const { error } = await supabase
     .from("subscribers")
     .update({ unsubscribed_at: new Date().toISOString() })
     .eq("id", identity.id)
-    .eq("email", identity.email)
     .not("confirmed_at", "is", null)
     .is("unsubscribed_at", null);
   if (error) throw new Error("subscriber unsubscribe failed");

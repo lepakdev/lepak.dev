@@ -12,4 +12,4 @@ Only confirmed subscriber rows (`confirmed_at is not null` and `unsubscribed_at 
 
 ## Unsubscribe
 
-Welcome mail uses RFC 8058 one-click unsubscribe at `POST /api/unsubscribe?t=...`. The token is an HMAC over the subscriber id and email, signed with `UNSUBSCRIBE_SECRET`. `GET` shows a confirmation button that POSTs.
+Welcome mail uses RFC 8058 one-click unsubscribe at `POST /api/unsubscribe?t=...`. The token is an HMAC over the subscriber id, signed with `UNSUBSCRIBE_SECRET`. `GET` shows a confirmation button that POSTs.

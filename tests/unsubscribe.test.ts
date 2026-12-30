@@ -12,14 +12,17 @@ import {
 const SECRET = "test-unsubscribe-secret";
 const IDENTITY = {
   id: "11111111-1111-1111-1111-111111111111",
-  email: "engineer@example.com",
 };
 
 describe("unsubscribe token", () => {
-  it("accepts a valid HMAC token for the subscriber id and email", () => {
+  it("accepts a valid HMAC token for the subscriber id", () => {
     const token = signUnsubscribeToken(IDENTITY, SECRET);
     assert.deepEqual(verifyUnsubscribeToken(token, SECRET), IDENTITY);
     assert.equal(isUnsubscribeTokenValid(token, SECRET), true);
+    const payload = JSON.parse(
+      Buffer.from(token.split(".")[0] ?? "", "base64url").toString("utf8"),
+    ) as Record<string, unknown>;
+    assert.deepEqual(payload, { id: IDENTITY.id });
   });
 
   it("rejects tampered, truncated, and wrong-secret tokens", () => {
@@ -37,7 +40,7 @@ describe("unsubscribe token", () => {
 
   it("POSTs a valid token to mark the subscriber unsubscribed", async () => {
     const token = signUnsubscribeToken(IDENTITY, SECRET);
-    const marked: Array<{ id: string; email: string }> = [];
+    const marked: Array<{ id: string }> = [];
     assert.equal(
       await handleUnsubscribePost(token, {
         secret: SECRET,

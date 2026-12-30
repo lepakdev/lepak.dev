@@ -2,7 +2,6 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 export type UnsubscribeIdentity = {
   id: string;
-  email: string;
 };
 
 function signPayload(payload: string, secret: string): string {
@@ -14,7 +13,7 @@ export function signUnsubscribeToken(
   secret: string,
 ): string {
   const payload = Buffer.from(
-    JSON.stringify({ id: identity.id, email: identity.email }),
+    JSON.stringify({ id: identity.id }),
     "utf8",
   ).toString("base64url");
   return `${payload}.${signPayload(payload, secret)}`;
@@ -46,15 +45,11 @@ export function verifyUnsubscribeToken(
     if (
       !parsed ||
       typeof parsed !== "object" ||
-      typeof (parsed as UnsubscribeIdentity).id !== "string" ||
-      typeof (parsed as UnsubscribeIdentity).email !== "string"
+      typeof (parsed as UnsubscribeIdentity).id !== "string"
     ) {
       return null;
     }
-    return {
-      id: (parsed as UnsubscribeIdentity).id,
-      email: (parsed as UnsubscribeIdentity).email,
-    };
+    return { id: (parsed as UnsubscribeIdentity).id };
   } catch {
     return null;
   }

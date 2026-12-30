@@ -2,10 +2,7 @@ import { verifyUnsubscribeToken } from "./unsubscribe-token";
 
 export type UnsubscribeDeps = {
   secret: string | undefined;
-  markUnsubscribed: (identity: {
-    id: string;
-    email: string;
-  }) => Promise<void>;
+  markUnsubscribed: (identity: { id: string }) => Promise<void>;
 };
 
 export function readUnsubscribeToken(

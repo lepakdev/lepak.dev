@@ -157,7 +157,7 @@ export async function sendWelcomeEmail(email: string): Promise<void> {
   const subscriber = await findSubscriberByEmail(email);
   if (!subscriber) return;
   const token = signUnsubscribeToken(
-    { id: subscriber.id, email: subscriber.email },
+    { id: subscriber.id },
     secret,
   );
   const httpsUnsubscribe = unsubscribeUrl(token);
