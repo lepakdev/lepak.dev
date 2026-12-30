@@ -61,6 +61,19 @@ export async function refreshPendingConfirmToken(row: {
   if (error) throw new Error("subscriber token update failed");
 }
 
+export async function findPendingConfirmToken(hash: string, nowIso: string) {
+  const supabase = getServiceClient();
+  const { data, error } = await supabase
+    .from("subscribers")
+    .select("id")
+    .eq("confirm_token_hash", hash)
+    .gt("confirm_token_expires_at", nowIso)
+    .or("confirmed_at.is.null,unsubscribed_at.not.is.null")
+    .maybeSingle();
+  if (error) throw new Error("subscriber confirm lookup failed");
+  return Boolean(data);
+}
+
 export async function consumeConfirmToken(hash: string, nowIso: string) {
   const supabase = getServiceClient();
   const { data, error } = await supabase

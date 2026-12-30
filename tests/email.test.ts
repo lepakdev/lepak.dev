@@ -30,7 +30,7 @@ describe("welcome email", () => {
     const latest = getLatestReleasedComic();
     assert.equal(WELCOME_SUBJECT, "You're in. Here's the latest strip.");
     assert.equal(WELCOME_FROM, "lepak.dev <hello@lepak.dev>");
-    assert.equal(WELCOME_REPLY_TO, "baghavan@gmail.com");
+    assert.equal(WELCOME_REPLY_TO, "hello@lepak.dev");
     assert.equal(latest.slug, "01-stakeholder-alignment");
     assert.match(html, /You're in\. Here's the latest strip\.|New strips land here a day before they hit X\./);
     assert.match(html, /New strips land here a day before they hit X\./);
@@ -61,7 +61,7 @@ describe("confirm email", () => {
     const html = confirmEmailHtml(token);
     assert.equal(CONFIRM_SUBJECT, "Confirm your lepak.dev subscription");
     assert.equal(CONFIRM_FROM, "lepak.dev <hello@lepak.dev>");
-    assert.equal(CONFIRM_REPLY_TO, "baghavan@gmail.com");
+    assert.equal(CONFIRM_REPLY_TO, "hello@lepak.dev");
     assert.match(html, /One click, then new strips arrive a day before X\./);
     assert.match(
       html,

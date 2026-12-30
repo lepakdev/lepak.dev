@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { handleConfirm } from "../src/lib/confirm";
+import { handleConfirm, previewConfirm } from "../src/lib/confirm";
 import {
   confirmTokenExpiresAt,
   createConfirmToken,
@@ -56,6 +56,14 @@ function memoryStore(seed: MemoryRow[] = []) {
       existing.confirm_token_hash = row.confirm_token_hash;
       existing.confirm_token_expires_at = row.confirm_token_expires_at;
     },
+    findPendingToken: async (hash: string, nowIso: string) =>
+      rows.some(
+        (row) =>
+          row.confirm_token_hash === hash &&
+          (!row.confirmed_at || row.unsubscribed_at) &&
+          row.confirm_token_expires_at &&
+          row.confirm_token_expires_at > nowIso,
+      ),
     consumeToken: async (hash: string, nowIso: string) => {
       const existing = rows.find(
         (row) =>
@@ -242,6 +250,29 @@ describe("POST /api/subscribe", () => {
 });
 
 describe("GET /confirm", () => {
+  it("does not consume a valid token", async () => {
+    const token = "c".repeat(43);
+    const store = memoryStore([
+      {
+        email: "engineer@example.com",
+        source: "hero",
+        confirmed_at: null,
+        confirm_token_hash: hashConfirmToken(token),
+        confirm_token_expires_at: "2027-01-01T00:00:00.000Z",
+        unsubscribed_at: null,
+      },
+    ]);
+    const preview = await previewConfirm(token, {
+      findPendingToken: store.findPendingToken,
+      now: () => new Date("2026-12-30T04:00:00.000Z"),
+    });
+    assert.equal(preview, "pending");
+    assert.equal(store.rows[0]?.confirmed_at, null);
+    assert.equal(store.rows[0]?.confirm_token_hash, hashConfirmToken(token));
+  });
+});
+
+describe("POST /confirm", () => {
   it("confirms a valid token once and sends the welcome email only then", async () => {
     const token = "c".repeat(43);
     const store = memoryStore([

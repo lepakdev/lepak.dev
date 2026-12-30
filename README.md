@@ -8,7 +8,7 @@ Only confirmed subscriber rows (`confirmed_at is not null` and `unsubscribed_at 
 
 ## Double opt-in
 
-`POST /api/subscribe` stores a SHA-256 of a 48-hour confirm token and emails the link. `GET /confirm?token=...` confirms the address once, then sends the welcome email. Apply `supabase/migrations/20261230000000_add_subscriber_double_opt_in.sql` before deploying this flow. Do not store the raw token.
+`POST /api/subscribe` stores a SHA-256 of a 48-hour confirm token and emails the link. `GET /confirm?token=...` shows a confirmation button and does not consume the token. `POST /api/confirm?token=...` confirms the address once, then sends the welcome email. Confirm and welcome mail use reply-to `hello@lepak.dev`. Apply `supabase/migrations/20261230000000_add_subscriber_double_opt_in.sql` before deploying this flow. Do not store the raw token.
 
 ## Unsubscribe
 

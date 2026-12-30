@@ -7,7 +7,7 @@ import {
 } from "./email-html";
 
 export const WELCOME_FROM = "lepak.dev <hello@lepak.dev>";
-export const WELCOME_REPLY_TO = "baghavan@gmail.com";
+export const WELCOME_REPLY_TO = "hello@lepak.dev";
 export const WELCOME_SUBJECT = "You're in. Here's the latest strip.";
 export const WELCOME_LIST_UNSUBSCRIBE_POST = "List-Unsubscribe=One-Click";
 
