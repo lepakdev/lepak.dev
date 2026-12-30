@@ -92,7 +92,14 @@ function confirmButtonRow(confirmUrl: string): string {
 
 const PREHEADER_FILLER = "&#847;&zwnj;&nbsp;".repeat(100);
 
-function shell(preheader: string, inner: string): string {
+function shell(
+  preheader: string,
+  inner: string,
+  includeFiller = true,
+): string {
+  const filler = includeFiller
+    ? `<span style="display:none;max-height:0;overflow:hidden;">${PREHEADER_FILLER}</span>`
+    : "";
   return `<!DOCTYPE html>
 <html lang="en-GB">
   <head>
@@ -104,7 +111,7 @@ function shell(preheader: string, inner: string): string {
   </head>
   <body style="margin:0;padding:0;background:#FFFFFF;color:#1A1A1A;">
     <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(preheader)}</div>
-    <span style="display:none;max-height:0;overflow:hidden;">${PREHEADER_FILLER}</span>
+    ${filler}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FFFFFF;">
       <tr>
         <td align="center" style="padding:24px 12px;">
@@ -180,6 +187,7 @@ export function renderConfirmEmail(confirmUrl: string): string {
       bodyParagraph("Didn't sign up? Ignore this email and nothing happens."),
       confirmFooterRow(),
     ].join(""),
+    false,
   );
 }
 

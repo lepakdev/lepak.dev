@@ -270,6 +270,19 @@ describe("GET /confirm", () => {
     assert.equal(store.rows[0]?.confirmed_at, null);
     assert.equal(store.rows[0]?.confirm_token_hash, hashConfirmToken(token));
   });
+
+  it("surfaces a lookup failure instead of treating the token as pending", async () => {
+    const token = "c".repeat(43);
+    await assert.rejects(
+      () =>
+        previewConfirm(token, {
+          findPendingToken: async () => {
+            throw new Error("subscriber confirm lookup failed");
+          },
+        }),
+      /subscriber confirm lookup failed/,
+    );
+  });
 });
 
 describe("POST /confirm", () => {
@@ -336,4 +349,32 @@ describe("POST /confirm", () => {
     assert.equal(welcomed, 0);
     assert.equal(store.rows[0]?.confirmed_at, null);
   });
+
+  it("does not consume the token when the lookup throws", async () => {
+    const token = "c".repeat(43);
+    const store = memoryStore([
+      {
+        email: "engineer@example.com",
+        source: "hero",
+        confirmed_at: null,
+        confirm_token_hash: hashConfirmToken(token),
+        confirm_token_expires_at: "2027-01-01T00:00:00.000Z",
+        unsubscribed_at: null,
+      },
+    ]);
+    await assert.rejects(
+      () =>
+        handleConfirm(token, {
+          consumeToken: async () => {
+            throw new Error("subscriber confirm failed");
+          },
+          sendWelcome: async () => {},
+          resendEnabled: true,
+        }),
+      /subscriber confirm failed/,
+    );
+    assert.equal(store.rows[0]?.confirmed_at, null);
+    assert.equal(store.rows[0]?.confirm_token_hash, hashConfirmToken(token));
+  });
 });
+
