@@ -7,6 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Unsubscribe · lepak.dev",
   robots: { index: false, follow: false },
+  referrer: "no-referrer",
 };
 
 type UnsubscribePageProps = {

@@ -26,7 +26,10 @@ export async function POST(request: Request) {
       resendEnabled: Boolean(process.env.RESEND_API_KEY),
     });
   } catch {
-    result = "expired";
+    const url = new URL("/confirm", request.url);
+    if (token) url.searchParams.set("token", token);
+    url.searchParams.set("error", "1");
+    return NextResponse.redirect(url, 303);
   }
 
   const url = new URL("/confirm", request.url);

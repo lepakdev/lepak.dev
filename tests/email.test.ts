@@ -12,6 +12,7 @@ import {
   CONFIRM_REPLY_TO,
   CONFIRM_SUBJECT,
   confirmEmailHtml,
+  confirmEmailPlainText,
 } from "../src/lib/confirm-email";
 import {
   WELCOME_FROM,
@@ -82,9 +83,20 @@ describe("confirm email", () => {
     assert.match(html, /color:#FFFFFF/);
     assert.doesNotMatch(html, /Unsubscribe/);
     assert.equal(html, renderConfirmEmail(`https://lepak.dev/confirm?token=${token}`));
+    assert.match(html, /One click, then new strips arrive a day before X\.<\/div>/);
+    assert.doesNotMatch(html, /&#847;|&zwnj;/);
+    const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(hrefs, [
+      `https://lepak.dev/confirm?token=${token}`,
+    ]);
+    const text = confirmEmailPlainText(token);
+    assert.match(text, /Confirm this address and new strips of The dev called Dev will reach you a day before they hit X\./);
+    assert.match(text, /The link works once and expires in 48 hours\./);
+    assert.match(text, /Confirm subscription: https:\/\/lepak\.dev\/confirm\?token=eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee/);
+    assert.match(text, /Didn't sign up\? Ignore this email and nothing happens\./);
     assert.match(
-      html,
-      /One click, then new strips arrive a day before X\.<\/div>\s*<span style="display:none;max-height:0;overflow:hidden;">(?:&#847;&zwnj;&nbsp;){100}<\/span>/,
+      text,
+      /Someone signed up at lepak\.dev with this address\. © 2026 lepak\.dev\. All rights reserved\. · Kuala Lumpur, Malaysia/,
     );
   });
 });

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { previewConfirm, readConfirmToken } from "@/lib/confirm";
+import { SERVER_ERROR } from "@/lib/form-validation";
 import { findPendingConfirmToken } from "@/lib/subscribers";
 
 export const dynamic = "force-dynamic";
@@ -8,14 +9,26 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Confirm subscription · lepak.dev",
   robots: { index: false, follow: false },
+  referrer: "no-referrer",
 };
 
 type ConfirmPageProps = {
   searchParams: Promise<{
     token?: string | string[];
     done?: string | string[];
+    error?: string | string[];
   }>;
 };
+
+function OutagePage() {
+  return (
+    <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-16 sm:px-6">
+      <h1 className="text-[32px] font-medium tracking-tight text-[#ECEEF0]">
+        {SERVER_ERROR}
+      </h1>
+    </main>
+  );
+}
 
 function ExpiredPage() {
   return (
@@ -40,6 +53,10 @@ function ExpiredPage() {
 export default async function ConfirmPage({ searchParams }: ConfirmPageProps) {
   const params = await searchParams;
   const done = Array.isArray(params.done) ? params.done[0] : params.done;
+  const error = Array.isArray(params.error) ? params.error[0] : params.error;
+  if (error === "1") {
+    return <OutagePage />;
+  }
   if (done === "1") {
     return (
       <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-16 sm:px-6">
@@ -60,7 +77,7 @@ export default async function ConfirmPage({ searchParams }: ConfirmPageProps) {
       findPendingToken: findPendingConfirmToken,
     });
   } catch {
-    preview = token ? "pending" : "expired";
+    return <OutagePage />;
   }
 
   if (preview !== "pending" || !token) {
