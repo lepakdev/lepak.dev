@@ -29,16 +29,16 @@ export async function generateMetadata({
   }
   return {
     title: `${comic.title} · lepak.dev`,
-    description: comic.alt,
+    description: comic.devNote[0],
     openGraph: {
       title: `${comic.title} · lepak.dev`,
-      description: comic.alt,
+      description: comic.devNote[0],
       images: [{ url: comic.image, width: 1024, height: 1024, alt: comic.alt }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${comic.title} · lepak.dev`,
-      description: comic.alt,
+      description: comic.devNote[0],
       images: [comic.image],
     },
   };
@@ -97,6 +97,14 @@ export default async function ComicPage({ params }: ComicPageProps) {
       ) : null}
 
       <section className="mx-auto mt-12 max-w-[680px] border-t border-[#22262C] pt-8">
+        <p className="font-mono text-[12px] tracking-[0.14em] text-[#7D8590]">
+          DEV NOTE
+        </p>
+        <div className="mt-4 space-y-3 text-[15px] leading-7 text-[#B4BBC4]">
+          {comic.devNote.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </div>
         <SubscribeForm
           prompt="Get new strips a day early."
           buttonLabel="Subscribe"
