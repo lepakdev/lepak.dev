@@ -37,7 +37,10 @@ describe("welcome email", () => {
     assert.match(html, /You'll get each new strip of The dev called Dev, at most twice a week\. No strip, no email\./);
     assert.match(html, /You see every strip 24 hours before it goes up on X\./);
     assert.match(html, /Hit reply and say hi\. A human reads these\./);
-    assert.match(html, /https:\/\/lepak\.dev\/comics\/02-multi-layered-verification\.jpg/);
+    assert.match(html, /https:\/\/lepak\.dev\/comics\/email\/02-multi-layered-verification\.jpg/);
+    assert.doesNotMatch(html, /https:\/\/lepak\.dev\/comics\/02-multi-layered-verification\.jpg/);
+    assert.match(html, /width="560"/);
+    assert.match(html, /max-width:560px/);
     assert.match(html, /Four-panel comic: a manager asks for multi-layered age verification tomorrow/);
     assert.match(html, /#02 · 29 Dec 2026/);
     assert.match(html, /https:\/\/lepak\.dev\/api\/unsubscribe\?t=payload\.signature/);

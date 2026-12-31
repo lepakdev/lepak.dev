@@ -33,7 +33,7 @@ const COMICS: Comic[] = [
     title: "Multi-Layered Verification",
     image: "/comics/02-multi-layered-verification.jpg",
     alt: "Four-panel comic: a manager asks for multi-layered age verification tomorrow, and the suggested fix is two stacked age popups.",
-    emailImage: "/comics/02-multi-layered-verification.jpg",
+    emailImage: "/comics/email/02-multi-layered-verification.jpg",
     emailAlt:
       "Four-panel comic: a manager asks for multi-layered age verification tomorrow, and the suggested fix is two stacked age popups.",
     releasedOn: "29 Dec 2026",

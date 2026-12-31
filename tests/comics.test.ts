@@ -22,6 +22,14 @@ describe("comics catalog", () => {
     const stripTwo = getComic("02-multi-layered-verification");
     assert.equal(stripTwo?.title, "Multi-Layered Verification");
     assert.equal(stripTwo?.devNote.length, 3);
+    assert.equal(
+      stripTwo?.emailImage,
+      "/comics/email/02-multi-layered-verification.jpg",
+    );
+    assert.equal(
+      comic?.emailImage,
+      "/comics/email/01-stakeholder-alignment.jpg",
+    );
     assert.equal(getComic("missing-strip"), undefined);
   });
 
