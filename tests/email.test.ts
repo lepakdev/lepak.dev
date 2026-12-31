@@ -31,22 +31,25 @@ describe("welcome email", () => {
     assert.equal(WELCOME_SUBJECT, "You're in. Here's the latest strip.");
     assert.equal(WELCOME_FROM, "lepak.dev <hello@lepak.dev>");
     assert.equal(WELCOME_REPLY_TO, "hello@lepak.dev");
-    assert.equal(latest.slug, "01-stakeholder-alignment");
+    assert.equal(latest.slug, "02-multi-layered-verification");
     assert.match(html, /You're in\. Here's the latest strip\.|New strips land here a day before they hit X\./);
     assert.match(html, /New strips land here a day before they hit X\./);
     assert.match(html, /You'll get each new strip of The dev called Dev, at most twice a week\. No strip, no email\./);
     assert.match(html, /You see every strip 24 hours before it goes up on X\./);
     assert.match(html, /Hit reply and say hi\. A human reads these\./);
-    assert.match(html, /https:\/\/lepak\.dev\/comics\/email\/01-stakeholder-alignment\.jpg/);
-    assert.match(html, /Panel 1: Morning guys!/);
-    assert.match(html, /#01 · 29 Dec 2026/);
+    assert.match(html, /https:\/\/lepak\.dev\/comics\/email\/02-multi-layered-verification\.jpg/);
+    assert.doesNotMatch(html, /https:\/\/lepak\.dev\/comics\/02-multi-layered-verification\.jpg/);
+    assert.match(html, /width="560"/);
+    assert.match(html, /max-width:560px/);
+    assert.match(html, /Four-panel comic: a manager asks for multi-layered age verification tomorrow/);
+    assert.match(html, /#02 · 29 Dec 2026/);
     assert.match(html, /https:\/\/lepak\.dev\/api\/unsubscribe\?t=payload\.signature/);
     assert.equal(
       welcomeListUnsubscribe(unsubscribeHref),
       `<${unsubscribeHref}>, <${EMAIL_UNSUBSCRIBE_MAILTO}>`,
     );
     assert.equal(WELCOME_LIST_UNSUBSCRIBE_POST, "List-Unsubscribe=One-Click");
-    assert.doesNotMatch(html, /02-multi-layered-verification/);
+    assert.match(html, /02-multi-layered-verification/);
     assert.match(html, /color-scheme" content="light dark"/);
     assert.match(
       html,
